@@ -1,0 +1,1316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BANKFLOW — Banking Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d8fdb10f1ee63cd4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#287A62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#287A62',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#287A62',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE9E1',
+        'on-secondary-container': '#195342',
+        'tertiary': '#475569',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E2E8F0',
+        'on-tertiary-container': '#1E293B',
+        'success': '#1F6F56',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F2EC',
+        'on-success-container': '#165340',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'error': '#B83A3A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FBEAEA',
+        'on-error-container': '#8C2626',
+        'sidebar': '#202A32',
+        'on-sidebar': '#F5F6F2',
+        'sidebar-muted': '#9AA5AC',
+        'sidebar-hover': '#2B3741',
+        'background': '#F5F6F2',
+        'on-background': '#202A32',
+        'surface': '#F5F6F2',
+        'surface-dim': '#E8EAE5',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9FAF7',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EFF1EC',
+        'surface-container-highest': '#E6E9E5',
+        'on-surface': '#202A32',
+        'surface-variant': '#E6E9E5',
+        'on-surface-variant': '#525D64',
+        'outline': '#7B858B',
+        'outline-variant': '#E6E9E5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <!-- App Shell -->
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-sidebar/40 z-30 lg:hidden hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Deep Charcoal Sidebar (#202A32) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-[256px] min-h-screen shrink-0 bg-sidebar text-on-sidebar flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm px-2.5 pt-1 pb-2 border-b border-sidebar-hover">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"></path><path d="M3 10h18"></path><path d="M5 6l7-3 7 3"></path><path d="M4 10v11"></path><path d="M20 10v11"></path><path d="M8 14v3"></path><path d="M12 14v3"></path><path d="M16 14v3"></path>
+              </svg>
+            </div>
+            <div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-sidebar block tracking-tight">BANKFLOW</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted block">Core Banking</span>
+            </div>
+          </div>
+          <button type="button" class="lg:hidden p-1.5 rounded text-sidebar-muted hover:text-on-sidebar" aria-label="Close navigation" onclick="toggleMobileNav(false)">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted px-3 pb-1 uppercase tracking-wider">Operations</span>
+          <div id="nav-items" class="flex flex-col gap-0.5"></div>
+        </nav>
+      </div>
+
+      <!-- Footer Actions & Attribution -->
+      <div class="flex flex-col gap-1.5 pt-gutter-md border-t border-sidebar-hover">
+        <button type="button" onclick="openOopModal()" class="w-full flex items-center gap-gutter-sm px-3 py-2 rounded hover:bg-sidebar-hover text-sidebar-muted hover:text-on-sidebar transition-colors duration-state-change text-left cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Java OOP &amp; Audit</span>
+        </button>
+        <button type="button" onclick="resetDemoData()" class="w-full flex items-center gap-gutter-sm px-3 py-2 rounded hover:bg-sidebar-hover text-sidebar-muted hover:text-on-sidebar transition-colors duration-state-change text-left cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Reset Demo Data</span>
+        </button>
+        <div class="px-3 pt-2 mt-1 border-t border-sidebar-hover">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar">Anuj Tiwari</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">TIT Bhopal · RGPV (2024–28)</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Clean Top Navigation Bar -->
+      <header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant px-gutter-md lg:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" class="lg:hidden p-2 rounded bg-surface-container-low border border-outline-variant text-on-surface" aria-label="Open navigation" onclick="toggleMobileNav(true)">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          </button>
+          <div>
+            <h1 id="page-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dashboard</h1>
+            <p id="page-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hidden sm:block">Account overview and recent ledger activity</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span id="capacity-badge" data-design-text-token="mono-sm">4 / 100 Accounts</span>
+          </span>
+          <button type="button" onclick="navigate(&#39;create&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-secondary-container transition-colors duration-state-change cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New Account</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content -->
+      <main id="main-content" class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto"></main>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Java OOP Architecture Modal -->
+  <div id="oop-modal" class="fixed inset-0 z-50 bg-sidebar/50 flex items-center justify-center p-gutter-md hidden" role="dialog" aria-modal="true" aria-labelledby="oop-modal-title">
+    <div class="bg-surface-container border border-outline-variant rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md bg-surface-container-low">
+        <div>
+          <h2 id="oop-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Java OOP Architecture &amp; Source Audit</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Faithful mapping from BankingSystem.java</p>
+        </div>
+        <button type="button" onclick="closeOopModal()" aria-label="Close modal" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </header>
+      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <span class="font-mono text-mono-sm text-primary">abstract class Account</span>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Encapsulates <code class="text-on-surface">accountNumber</code>, <code class="text-on-surface">holderName</code>, and protected <code class="text-on-surface">balance</code>. Declares abstract <code class="text-on-surface">deposit()</code> and <code class="text-on-surface">withdraw()</code>.</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <span class="font-mono text-mono-sm text-primary">SavingsAccount extends Account</span>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Overrides <code class="text-on-surface">withdraw()</code> (<code class="text-on-surface">amount &lt;= balance</code>) and implements <code class="text-on-surface">applyInterest()</code> using <code class="text-on-surface">balance * (interestRate / 100)</code>.</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <span class="font-mono text-mono-sm text-primary">CheckingAccount extends Account</span>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Overrides <code class="text-on-surface">withdraw()</code> to permit overdrafts up to <code class="text-on-surface">balance + overdraftLimit</code>.</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <span class="font-mono text-mono-sm text-primary">Transaction &amp; BankingSystem</span>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Stores <code class="text-on-surface">Account[100]</code>, <code class="text-on-surface">Transaction[100][50]</code>, linear <code class="text-on-surface">findAccount()</code>, and all 9 menu operations.</p>
+          </div>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-surface">Original Java Limitations vs. Web Prototype Safeguards</h3>
+          <ul class="list-disc pl-5 font-body text-body-md text-on-surface-variant flex flex-col gap-1.5">
+            <li><strong class="text-on-surface">Failed transaction logging:</strong> Original Java <code class="text-primary">depositMoney()</code> and <code class="text-primary">withdrawMoney()</code> append a <code class="text-primary">Transaction</code> even when validation fails. This web prototype rejects invalid amounts and never records failed transactions as successful.</li>
+            <li><strong class="text-on-surface">Transfer rules:</strong> Original <code class="text-primary">transferFunds()</code> checks <code class="text-primary">from.getBalance() &gt;= amount</code>. The web prototype preserves this rule and additionally blocks negative/zero amounts and self-transfers.</li>
+            <li><strong class="text-on-surface">Interest logging &amp; duplicates:</strong> Web prototype prevents duplicate account numbers and logs an <code class="text-primary">Interest Applied</code> entry when <code class="text-primary">applyInterest()</code> runs.</li>
+            <li><strong class="text-on-surface">Scope accuracy:</strong> Original Java app uses in-memory arrays with no database, authentication, encryption, or REST API; <code class="text-primary">localStorage</code> is used here only for browser prototype persistence.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Java-Faithful OOP Banking Engine & Interactive UI -->
+  <script>
+    // =========================================================================
+    // 1. JAVA OOP MODEL MIRROR (Account, SavingsAccount, CheckingAccount, Transaction, BankingSystem)
+    // =========================================================================
+
+    class Account {
+      constructor(accountNumber, holderName, initialDeposit) {
+        if (this.constructor === Account) {
+          throw new Error("Abstract class Account cannot be instantiated directly.");
+        }
+        this._accountNumber = String(accountNumber).trim();
+        this._holderName = String(holderName).trim();
+        this.balance = Number(initialDeposit);
+      }
+
+      getAccountNumber() { return this._accountNumber; }
+      getHolderName() { return this._holderName; }
+      getBalance() { return this.balance; }
+
+      deposit(amount) {
+        throw new Error("Abstract method deposit() must be implemented by subclass.");
+      }
+
+      withdraw(amount) {
+        throw new Error("Abstract method withdraw() must be implemented by subclass.");
+      }
+
+      displayAccountInfo() {
+        return {
+          accountNumber: this._accountNumber,
+          holderName: this._holderName,
+          balance: this.balance,
+          type: this.getType()
+        };
+      }
+    }
+
+    class SavingsAccount extends Account {
+      constructor(accNo, name, deposit, interestRate) {
+        super(accNo, name, deposit);
+        this._interestRate = Number(interestRate);
+      }
+
+      getType() { return "Savings"; }
+      getInterestRate() { return this._interestRate; }
+
+      deposit(amount) {
+        if (amount > 0) {
+          this.balance += amount;
+          return { ok: true, message: "Deposited " + formatINR(amount) + " successfully!" };
+        }
+        return { ok: false, message: "Invalid deposit amount. Amount must be greater than ₹0." };
+      }
+
+      withdraw(amount) {
+        if (amount > 0 && amount <= this.balance) {
+          this.balance -= amount;
+          return { ok: true, message: "Withdrawn " + formatINR(amount) + " successfully!" };
+        }
+        return { ok: false, message: "Insufficient balance or invalid amount!" };
+      }
+
+      applyInterest() {
+        const interest = this.balance * (this._interestRate / 100);
+        this.balance += interest;
+        return {
+          ok: true,
+          interest: interest,
+          message: "Interest " + formatINR(interest) + " applied successfully!"
+        };
+      }
+    }
+
+    class CheckingAccount extends Account {
+      constructor(accNo, name, deposit, overdraftLimit) {
+        super(accNo, name, deposit);
+        this._overdraftLimit = Number(overdraftLimit);
+      }
+
+      getType() { return "Checking"; }
+      getOverdraftLimit() { return this._overdraftLimit; }
+
+      deposit(amount) {
+        if (amount > 0) {
+          this.balance += amount;
+          return { ok: true, message: "Deposited " + formatINR(amount) + " successfully!" };
+        }
+        return { ok: false, message: "Invalid deposit amount. Amount must be greater than ₹0." };
+      }
+
+      withdraw(amount) {
+        if (amount > 0 && amount <= this.balance + this._overdraftLimit) {
+          this.balance -= amount;
+          return { ok: true, message: "Withdrawn " + formatINR(amount) + " successfully!" };
+        }
+        return { ok: false, message: "Withdrawal exceeds overdraft limit or invalid amount!" };
+      }
+    }
+
+    class Transaction {
+      constructor(type, amount, accountNumber, timestamp, status) {
+        this.type = type;
+        this.amount = Number(amount);
+        this.accountNumber = accountNumber;
+        this.timestamp = timestamp || new Date().toISOString();
+        this.status = status || "Success";
+      }
+
+      printTransaction() {
+        return this.type + ": " + formatINR(this.amount);
+      }
+    }
+
+    class BankingSystem {
+      constructor() {
+        this.MAX_ACCOUNTS = 100;
+        this.MAX_TX_PER_ACCOUNT = 50;
+        this.accounts = [];
+        this.transactions = [];
+      }
+
+      findAccount(accNo) {
+        const target = String(accNo).trim();
+        for (let i = 0; i < this.accounts.length; i++) {
+          if (this.accounts[i].getAccountNumber() === target) {
+            return this.accounts[i];
+          }
+        }
+        return null;
+      }
+
+      getAccountIndex(accNo) {
+        const target = String(accNo).trim();
+        for (let i = 0; i < this.accounts.length; i++) {
+          if (this.accounts[i].getAccountNumber() === target) {
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      createAccount(type, accNo, name, initialDeposit, extraParam) {
+        if (this.accounts.length >= this.MAX_ACCOUNTS) {
+          return { ok: false, message: "Account capacity reached (max 100 accounts)." };
+        }
+        const cleanNo = String(accNo).trim();
+        const cleanName = String(name).trim();
+        if (!cleanNo || !cleanName) {
+          return { ok: false, message: "Account number and holder name are required." };
+        }
+        if (this.findAccount(cleanNo)) {
+          return { ok: false, message: "Account number " + cleanNo + " already exists." };
+        }
+        if (isNaN(initialDeposit) || initialDeposit < 0) {
+          return { ok: false, message: "Initial deposit cannot be negative." };
+        }
+        if (isNaN(extraParam) || extraParam < 0) {
+          return { ok: false, message: (type === "savings" ? "Interest rate" : "Overdraft limit") + " cannot be negative." };
+        }
+
+        let acc;
+        if (type === "savings") {
+          acc = new SavingsAccount(cleanNo, cleanName, initialDeposit, extraParam);
+        } else if (type === "checking") {
+          acc = new CheckingAccount(cleanNo, cleanName, initialDeposit, extraParam);
+        } else {
+          return { ok: false, message: "Invalid account type!" };
+        }
+
+        this.accounts.push(acc);
+        const idx = this.accounts.length - 1;
+        this.transactions[idx] = [];
+        if (initialDeposit > 0) {
+          this.transactions[idx].push(new Transaction("Initial Deposit", initialDeposit, cleanNo));
+        }
+        this.save();
+        return { ok: true, account: acc, message: "Account " + cleanNo + " created successfully!" };
+      }
+
+      depositMoney(accNo, amount) {
+        const acc = this.findAccount(accNo);
+        if (!acc) return { ok: false, message: "Account not found!" };
+        const amt = Number(amount);
+        if (isNaN(amt)) return { ok: false, message: "Invalid deposit amount." };
+        const res = acc.deposit(amt);
+        if (!res.ok) return res;
+
+        const idx = this.getAccountIndex(accNo);
+        if (this.transactions[idx].length < this.MAX_TX_PER_ACCOUNT) {
+          this.transactions[idx].push(new Transaction("Deposit", amt, acc.getAccountNumber()));
+        }
+        this.save();
+        return { ok: true, account: acc, message: res.message };
+      }
+
+      withdrawMoney(accNo, amount) {
+        const acc = this.findAccount(accNo);
+        if (!acc) return { ok: false, message: "Account not found!" };
+        const amt = Number(amount);
+        if (isNaN(amt)) return { ok: false, message: "Invalid withdrawal amount." };
+        const res = acc.withdraw(amt);
+        if (!res.ok) return res;
+
+        const idx = this.getAccountIndex(accNo);
+        if (this.transactions[idx].length < this.MAX_TX_PER_ACCOUNT) {
+          this.transactions[idx].push(new Transaction("Withdraw", amt, acc.getAccountNumber()));
+        }
+        this.save();
+        return { ok: true, account: acc, message: res.message };
+      }
+
+      transferFunds(srcAcc, destAcc, amount) {
+        const from = this.findAccount(srcAcc);
+        const to = this.findAccount(destAcc);
+        if (!from || !to) return { ok: false, message: "One or both accounts not found!" };
+        if (from.getAccountNumber() === to.getAccountNumber()) {
+          return { ok: false, message: "Source and destination accounts must be different." };
+        }
+        const amt = Number(amount);
+        if (isNaN(amt) || amt <= 0) {
+          return { ok: false, message: "Transfer amount must be greater than ₹0." };
+        }
+        if (from.getBalance() >= amt) {
+          from.withdraw(amt);
+          to.deposit(amt);
+          const srcIdx = this.getAccountIndex(srcAcc);
+          const destIdx = this.getAccountIndex(destAcc);
+          if (this.transactions[srcIdx].length < this.MAX_TX_PER_ACCOUNT) {
+            this.transactions[srcIdx].push(new Transaction("Transfer Out", amt, from.getAccountNumber()));
+          }
+          if (this.transactions[destIdx].length < this.MAX_TX_PER_ACCOUNT) {
+            this.transactions[destIdx].push(new Transaction("Transfer In", amt, to.getAccountNumber()));
+          }
+          this.save();
+          return { ok: true, from: from, to: to, message: "Funds transferred successfully!" };
+        }
+        return { ok: false, message: "Insufficient funds in source account!" };
+      }
+
+      applyInterest(accNo) {
+        const acc = this.findAccount(accNo);
+        if (!acc || !(acc instanceof SavingsAccount)) {
+          return { ok: false, message: "Invalid account or not a savings account!" };
+        }
+        const res = acc.applyInterest();
+        const idx = this.getAccountIndex(accNo);
+        if (res.interest > 0 && this.transactions[idx].length < this.MAX_TX_PER_ACCOUNT) {
+          this.transactions[idx].push(new Transaction("Interest Applied", res.interest, acc.getAccountNumber()));
+        }
+        this.save();
+        return { ok: true, account: acc, interest: res.interest, message: res.message };
+      }
+
+      getAllTransactions() {
+        const all = [];
+        for (let i = 0; i < this.transactions.length; i++) {
+          const list = this.transactions[i] || [];
+          for (let j = 0; j < list.length; j++) {
+            all.push(list[j]);
+          }
+        }
+        return all.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      }
+
+      save() {
+        try {
+          const payload = {
+            accounts: this.accounts.map(a => ({
+              type: a instanceof SavingsAccount ? "savings" : "checking",
+              accountNumber: a.getAccountNumber(),
+              holderName: a.getHolderName(),
+              balance: a.getBalance(),
+              extra: a instanceof SavingsAccount ? a.getInterestRate() : a.getOverdraftLimit()
+            })),
+            transactions: this.transactions
+          };
+          window.localStorage.setItem("bankflow_prototype_v1", JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      load() {
+        try {
+          const raw = window.localStorage.getItem("bankflow_prototype_v1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.accounts) && parsed.accounts.length > 0) {
+              this.accounts = parsed.accounts.map(a =>
+                a.type === "savings"
+                  ? new SavingsAccount(a.accountNumber, a.holderName, a.balance, a.extra)
+                  : new CheckingAccount(a.accountNumber, a.holderName, a.balance, a.extra)
+              );
+              this.transactions = (parsed.transactions || []).map(list =>
+                (list || []).map(t => new Transaction(t.type, t.amount, t.accountNumber, t.timestamp, t.status))
+              );
+              return;
+            }
+          }
+        } catch (e) {}
+        this.seedDemoData();
+      }
+
+      seedDemoData() {
+        this.accounts = [
+          new SavingsAccount("BF1001", "Anuj Tiwari", 54200.00, 4.5),
+          new CheckingAccount("BF1002", "Priya Sharma", 32800.00, 15000.00),
+          new SavingsAccount("BF1003", "Aarav Verma", 78500.00, 5.25),
+          new CheckingAccount("BF1004", "Neha Patel", 19000.00, 10000.00)
+        ];
+        const now = Date.now();
+        this.transactions = [
+          [
+            new Transaction("Initial Deposit", 45000, "BF1001", new Date(now - 86400000 * 3).toISOString()),
+            new Transaction("Deposit", 12200, "BF1001", new Date(now - 86400000 * 2).toISOString()),
+            new Transaction("Transfer Out", 3000, "BF1001", new Date(now - 3600000 * 5).toISOString())
+          ],
+          [
+            new Transaction("Initial Deposit", 30000, "BF1002", new Date(now - 86400000 * 4).toISOString()),
+            new Transaction("Transfer In", 3000, "BF1002", new Date(now - 3600000 * 5).toISOString()),
+            new Transaction("Withdraw", 200, "BF1002", new Date(now - 3600000 * 2).toISOString())
+          ],
+          [
+            new Transaction("Initial Deposit", 78500, "BF1003", new Date(now - 86400000 * 5).toISOString())
+          ],
+          [
+            new Transaction("Initial Deposit", 25000, "BF1004", new Date(now - 86400000 * 2).toISOString()),
+            new Transaction("Withdraw", 6000, "BF1004", new Date(now - 3600000 * 8).toISOString())
+          ]
+        ];
+        this.save();
+      }
+    }
+
+    // =========================================================================
+    // 2. FORMATTERS & UI STATE
+    // =========================================================================
+
+    const bank = new BankingSystem();
+    bank.load();
+
+    let currentView = "dashboard";
+    let selectedAccountForAction = bank.accounts[0] ? bank.accounts[0].getAccountNumber() : "";
+    let accountTableFilter = "all";
+    let accountSearchQuery = "";
+    let txHistoryFilterAcc = "all";
+
+    function formatINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) + " · " +
+        d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & SHELL
+    // =========================================================================
+
+    const NAV_ITEMS = [
+      { id: "dashboard", label: "Dashboard", subtitle: "Account overview and recent ledger activity", icon: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>' },
+      { id: "create", label: "1. Create Account", subtitle: "Open a new SavingsAccount or CheckingAccount", icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>' },
+      { id: "deposit", label: "2. Deposit Money", subtitle: "Credit funds via deposit(amount)", icon: '<path d="M12 2v20"/><path d="m17 17-5 5-5-5"/>' },
+      { id: "withdraw", label: "3. Withdraw Money", subtitle: "Debit funds with Savings or Checking overdraft rules", icon: '<path d="M12 22V2"/><path d="m7 7 5-5 5 5"/>' },
+      { id: "balance", label: "4. View Balance", subtitle: "Lookup account details via findAccount()", icon: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>' },
+      { id: "transfer", label: "5. Transfer Funds", subtitle: "Move funds atomically between accounts", icon: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>' },
+      { id: "history", label: "6. Transaction History", subtitle: "Audit trail from Transaction[100][50]", icon: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' },
+      { id: "interest", label: "7. Apply Interest", subtitle: "Calculate and credit SavingsAccount interest", icon: '<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>' },
+      { id: "accounts", label: "8. All Accounts", subtitle: "Directory of all active bank accounts", icon: '<path d="M3 10h18"/><path d="M3 14h18"/><path d="M10 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/>' },
+      { id: "exit", label: "9. Exit / Session", subtitle: "Session summary and sign-off", icon: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>' }
+    ];
+
+    function renderNav() {
+      const container = document.getElementById("nav-items");
+      container.innerHTML = NAV_ITEMS.map(item => {
+        const active = item.id === currentView;
+        return `
+          <button type="button" onclick="navigate('${item.id}')"
+            class="w-full flex items-center gap-gutter-sm px-3 py-2 rounded text-left transition-colors duration-state-change cursor-pointer ${
+              active
+                ? "bg-primary text-on-primary"
+                : "text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar"
+            }">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">${item.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function navigate(viewId, accNo) {
+      currentView = viewId;
+      if (accNo) selectedAccountForAction = accNo;
+      const meta = NAV_ITEMS.find(n => n.id === viewId) || NAV_ITEMS[0];
+      document.getElementById("page-title").textContent = meta.label.replace(/^\d+\.\s*/, "");
+      document.getElementById("page-subtitle").textContent = meta.subtitle;
+      document.getElementById("capacity-badge").textContent = bank.accounts.length + " / 100 Accounts";
+      renderNav();
+      renderView();
+      toggleMobileNav(false);
+    }
+
+    function toggleMobileNav(open) {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("mobile-backdrop");
+      if (open) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const isOk = type === "success";
+      el.className = `pointer-events-auto flex items-start gap-gutter-sm px-gutter-md py-3 rounded border transition-opacity duration-surface-enter ${
+        isOk
+          ? "bg-success-container border-success text-on-success-container"
+          : "bg-error-container border-error text-on-error-container"
+      }`;
+      el.innerHTML = `
+        <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          ${isOk ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>' : '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>'}
+        </svg>
+        <span data-design-text-token="body-md" class="font-body text-body-md">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 180);
+      }, 3600);
+    }
+
+    function openOopModal() { document.getElementById("oop-modal").classList.remove("hidden"); }
+    function closeOopModal() { document.getElementById("oop-modal").classList.add("hidden"); }
+
+    function resetDemoData() {
+      bank.seedDemoData();
+      selectedAccountForAction = bank.accounts[0].getAccountNumber();
+      showToast("Demo accounts and transactions restored.", "success");
+      navigate(currentView);
+    }
+
+    // =========================================================================
+    // 4. VIEW RENDERERS
+    // =========================================================================
+
+    function renderAccountOptions(selected, filterType = "all") {
+      const list = bank.accounts.filter(a => {
+        if (filterType === "savings") return a instanceof SavingsAccount;
+        if (filterType === "checking") return a instanceof CheckingAccount;
+        return true;
+      });
+      if (list.length === 0) return '<option value="">No eligible accounts available</option>';
+      return list.map(a => {
+        const no = a.getAccountNumber();
+        const sel = no === selected ? "selected" : "";
+        return `<option value="${escapeHtml(no)}" ${sel}>${escapeHtml(no)} — ${escapeHtml(a.getHolderName())} (${a.getType()} · ${formatINR(a.getBalance())})</option>`;
+      }).join("");
+    }
+
+    function renderView() {
+      const main = document.getElementById("main-content");
+      switch (currentView) {
+        case "dashboard": main.innerHTML = viewDashboard(); break;
+        case "create": main.innerHTML = viewCreateAccount(); break;
+        case "deposit": main.innerHTML = viewDeposit(); break;
+        case "withdraw": main.innerHTML = viewWithdraw(); break;
+        case "balance": main.innerHTML = viewBalance(); break;
+        case "transfer": main.innerHTML = viewTransfer(); break;
+        case "history": main.innerHTML = viewHistory(); break;
+        case "interest": main.innerHTML = viewInterest(); break;
+        case "accounts": main.innerHTML = viewAllAccounts(); break;
+        case "exit": main.innerHTML = viewExit(); break;
+      }
+    }
+
+    function viewDashboard() {
+      const totalAccounts = bank.accounts.length;
+      const savingsAccounts = bank.accounts.filter(a => a instanceof SavingsAccount);
+      const checkingAccounts = bank.accounts.filter(a => a instanceof CheckingAccount);
+      const totalBalance = bank.accounts.reduce((s, a) => s + a.getBalance(), 0);
+      const savingsBal = savingsAccounts.reduce((s, a) => s + a.getBalance(), 0);
+      const checkingBal = checkingAccounts.reduce((s, a) => s + a.getBalance(), 0);
+
+      const savPct = totalBalance > 0 ? Math.round((savingsBal / totalBalance) * 100) : 50;
+      const chkPct = 100 - savPct;
+      const recentTx = bank.getAllTransactions().slice(0, 6);
+
+      return `
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Primary Focus: Total Balance + Quick Actions -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Total Portfolio Balance</span>
+              <div class="flex items-baseline gap-3 flex-wrap">
+                <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums">${formatINR(totalBalance)}</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">${totalAccounts} Active Accounts</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">
+                Savings: <span class="font-mono text-mono-sm text-on-surface tabular-nums">${formatINR(savingsBal)}</span> · Checking: <span class="font-mono text-mono-sm text-on-surface tabular-nums">${formatINR(checkingBal)}</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="navigate('deposit')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2v20"/><path d="m17 17-5 5-5-5"/></svg>
+                <span>Deposit</span>
+              </button>
+              <button type="button" onclick="navigate('withdraw')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22V2"/><path d="m7 7 5-5 5 5"/></svg>
+                <span>Withdraw</span>
+              </button>
+              <button type="button" onclick="navigate('transfer')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                <span>Transfer</span>
+              </button>
+              <button type="button" onclick="navigate('create')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Create Account</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Supporting Account Overview Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Accounts</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">${totalAccounts}/100</span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">${totalAccounts}</p>
+              <p class="font-body text-body-md text-on-surface-variant">In-memory <code class="font-mono text-mono-sm">Account[]</code> registry</p>
+            </article>
+
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Savings Accounts</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">${savPct}%</span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">${savingsAccounts.length} <span class="font-mono text-mono-md text-on-surface-variant font-normal">(${formatINR(savingsBal)})</span></p>
+              <p class="font-body text-body-md text-on-surface-variant">Interest-bearing deposit accounts</p>
+            </article>
+
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Checking Accounts</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">${chkPct}%</span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">${checkingAccounts.length} <span class="font-mono text-mono-md text-on-surface-variant font-normal">(${formatINR(checkingBal)})</span></p>
+              <p class="font-body text-body-md text-on-surface-variant">Overdraft-enabled operating accounts</p>
+            </article>
+          </section>
+
+          <!-- Minimal Account Distribution + Professional Transaction Table -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Minimal Account Distribution Chart -->
+            <div class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Account Distribution</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Balance split by account class</p>
+              </div>
+              <!-- Clean Segmented Bar -->
+              <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden flex">
+                <div style="width: ${savPct}%" class="bg-primary h-full"></div>
+                <div style="width: ${chkPct}%" class="bg-secondary-container h-full"></div>
+              </div>
+              <div class="flex flex-col gap-3 pt-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-2 font-body text-body-md text-on-surface shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Savings
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums text-right">${formatINR(savingsBal)} (${savPct}%)</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-2 font-body text-body-md text-on-surface shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-secondary-container border border-outline-variant"></span>Checking
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums text-right">${formatINR(checkingBal)} (${chkPct}%)</span>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Savings yield</span>
+                <button type="button" onclick="navigate('interest')" class="font-label text-label-sm text-primary hover:underline cursor-pointer">Apply Interest →</button>
+              </div>
+            </div>
+
+            <!-- Recent Transactions Table -->
+            <div class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-on-surface">Recent Transactions</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Latest entries recorded in <code class="font-mono text-mono-sm">Transaction[][]</code></p>
+                </div>
+                <button type="button" onclick="navigate('history')" class="font-label text-label-sm text-primary hover:underline cursor-pointer shrink-0">View All →</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-low">
+                      <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">Type</th>
+                      <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">Account</th>
+                      <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">Date &amp; Time</th>
+                      <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    ${recentTx.length === 0 ? '<tr><td colspan="4" class="px-gutter-md py-8 text-center text-on-surface-variant font-body text-body-md">No transactions recorded yet.</td></tr>' : recentTx.map(tx => {
+                      const isCredit = tx.type.includes("Deposit") || tx.type.includes("In") || tx.type.includes("Interest");
+                      return `
+                        <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                          <td class="px-gutter-md py-3 font-label text-label-lg text-on-surface whitespace-nowrap">${escapeHtml(tx.type)}</td>
+                          <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">${escapeHtml(tx.accountNumber)}</td>
+                          <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap">${formatDate(tx.timestamp)}</td>
+                          <td class="px-gutter-md py-3 text-right font-mono text-mono-md tabular-nums whitespace-nowrap ${isCredit ? "text-success" : "text-error"}">${isCredit ? "+" : "-"}${formatINR(tx.amount)}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function viewCreateAccount() {
+      return `
+        <div class="max-w-2xl bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Create New Bank Account</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Instantiates either <code class="font-mono text-mono-sm text-primary">SavingsAccount</code> or <code class="font-mono text-mono-sm text-primary">CheckingAccount</code> in <code class="font-mono text-mono-sm">accounts[100]</code>.</p>
+          </div>
+          <form onsubmit="handleCreateAccount(event)" class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Account Type</span>
+                <select id="create-type" onchange="toggleCreateExtra()" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="savings">1. Savings Account</option>
+                  <option value="checking">2. Checking Account</option>
+                </select>
+              </label>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Account Number</span>
+                <div class="flex gap-2">
+                  <input id="create-accno" type="text" required placeholder="e.g. BF1005" class="flex-1 px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button type="button" onclick="generateAccNo()" class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-high cursor-pointer">Auto</button>
+                </div>
+              </div>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Account Holder Name</span>
+              <input id="create-name" type="text" required placeholder="Enter full name" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Initial Deposit (₹)</span>
+                <input id="create-deposit" type="number" step="0.01" min="0" required placeholder="5000.00" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span id="create-extra-label" class="font-label text-label-sm text-on-surface-variant">Interest Rate (%)</span>
+                <input id="create-extra" type="number" step="0.01" min="0" required value="4.5" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+            <div class="pt-2 flex items-center gap-gutter-sm">
+              <button type="submit" class="px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">Create Account</button>
+              <button type="button" onclick="navigate('accounts')" class="px-4 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high cursor-pointer">View All Accounts</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function toggleCreateExtra() {
+      const type = document.getElementById("create-type").value;
+      const lbl = document.getElementById("create-extra-label");
+      const inp = document.getElementById("create-extra");
+      if (type === "savings") {
+        lbl.textContent = "Interest Rate (%)";
+        inp.value = "4.5";
+      } else {
+        lbl.textContent = "Overdraft Limit (₹)";
+        inp.value = "10000";
+      }
+    }
+
+    function generateAccNo() {
+      const next = 1001 + bank.accounts.length;
+      let candidate = "BF" + next;
+      while (bank.findAccount(candidate)) {
+        candidate = "BF" + Math.floor(1000 + Math.random() * 9000);
+      }
+      document.getElementById("create-accno").value = candidate;
+    }
+
+    function handleCreateAccount(e) {
+      e.preventDefault();
+      const type = document.getElementById("create-type").value;
+      const accNo = document.getElementById("create-accno").value;
+      const name = document.getElementById("create-name").value;
+      const dep = parseFloat(document.getElementById("create-deposit").value);
+      const extra = parseFloat(document.getElementById("create-extra").value);
+      const res = bank.createAccount(type, accNo, name, dep, extra);
+      showToast(res.message, res.ok ? "success" : "error");
+      if (res.ok) {
+        selectedAccountForAction = res.account.getAccountNumber();
+        navigate("accounts");
+      }
+    }
+
+    function viewDeposit() {
+      return `
+        <div class="max-w-xl bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Deposit Money</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Validates <code class="font-mono text-mono-sm text-primary">amount &gt; 0</code> and records a <code class="font-mono text-mono-sm">Deposit</code> transaction.</p>
+          </div>
+          <form onsubmit="handleDeposit(event)" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Select Account</span>
+              <select id="dep-acc" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                ${renderAccountOptions(selectedAccountForAction)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Amount to Deposit (₹)</span>
+              <input id="dep-amt" type="number" step="0.01" required placeholder="2500.00" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="self-start px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">Deposit Funds</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleDeposit(e) {
+      e.preventDefault();
+      const accNo = document.getElementById("dep-acc").value;
+      const amt = parseFloat(document.getElementById("dep-amt").value);
+      const res = bank.depositMoney(accNo, amt);
+      showToast(res.message, res.ok ? "success" : "error");
+      if (res.ok) {
+        selectedAccountForAction = accNo;
+        renderView();
+      }
+    }
+
+    function viewWithdraw() {
+      const acc = bank.findAccount(selectedAccountForAction) || bank.accounts[0];
+      const ruleText = acc
+        ? (acc instanceof SavingsAccount
+            ? `SavingsAccount rule: max withdrawal is current balance (${formatINR(acc.getBalance())}).`
+            : `CheckingAccount rule: max withdrawal is balance + overdraft (${formatINR(acc.getBalance() + acc.getOverdraftLimit())}).`)
+        : "No accounts available.";
+      return `
+        <div class="max-w-xl bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Withdraw Money</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Polymorphic <code class="font-mono text-mono-sm text-primary">acc.withdraw(amount)</code> validation.</p>
+          </div>
+          <div class="px-3.5 py-2.5 rounded bg-secondary-container text-on-secondary-container font-body text-body-md">
+            ${escapeHtml(ruleText)}
+          </div>
+          <form onsubmit="handleWithdraw(event)" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Select Account</span>
+              <select id="wit-acc" onchange="selectedAccountForAction=this.value; renderView();" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                ${renderAccountOptions(selectedAccountForAction)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Amount to Withdraw (₹)</span>
+              <input id="wit-amt" type="number" step="0.01" required placeholder="1000.00" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="self-start px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">Withdraw Funds</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleWithdraw(e) {
+      e.preventDefault();
+      const accNo = document.getElementById("wit-acc").value;
+      const amt = parseFloat(document.getElementById("wit-amt").value);
+      const res = bank.withdrawMoney(accNo, amt);
+      showToast(res.message, res.ok ? "success" : "error");
+      if (res.ok) {
+        selectedAccountForAction = accNo;
+        renderView();
+      }
+    }
+
+    function viewBalance() {
+      const acc = bank.findAccount(selectedAccountForAction);
+      return `
+        <div class="max-w-2xl flex flex-col gap-gutter-lg">
+          <form onsubmit="handleSearchBalance(event)" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row gap-gutter-md items-end">
+            <label class="flex-1 flex flex-col gap-1.5 w-full">
+              <span class="font-label text-label-sm text-on-surface-variant">Search Account Number</span>
+              <input id="bal-search" type="text" value="${escapeHtml(selectedAccountForAction)}" placeholder="e.g. BF1001" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg cursor-pointer shrink-0">Lookup Account</button>
+          </form>
+          ${acc ? `
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span class="font-mono text-mono-sm text-primary">${escapeHtml(acc.getAccountNumber())}</span>
+                  <h3 class="font-headline text-headline-lg text-on-surface">${escapeHtml(acc.getHolderName())}</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full font-label text-label-sm ${acc instanceof SavingsAccount ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant"}">${acc.getType()} Account</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-3 border-t border-outline-variant">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block">Current Balance</span>
+                  <span class="font-headline text-headline-lg text-on-surface tabular-nums">${formatINR(acc.getBalance())}</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block">${acc instanceof SavingsAccount ? "Interest Rate" : "Overdraft Limit"}</span>
+                  <span class="font-headline text-headline-lg text-primary tabular-nums">${acc instanceof SavingsAccount ? acc.getInterestRate() + "%" : formatINR(acc.getOverdraftLimit())}</span>
+                </div>
+              </div>
+            </article>
+          ` : `<div class="p-gutter-lg rounded-md bg-error-container border border-error text-on-error-container font-body text-body-md">Account not found!</div>`}
+        </div>
+      `;
+    }
+
+    function handleSearchBalance(e) {
+      e.preventDefault();
+      const q = document.getElementById("bal-search").value.trim();
+      selectedAccountForAction = q;
+      if (!bank.findAccount(q)) showToast("Account not found!", "error");
+      renderView();
+    }
+
+    function viewTransfer() {
+      const second = bank.accounts[1] ? bank.accounts[1].getAccountNumber() : "";
+      return `
+        <div class="max-w-xl bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Transfer Funds</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Updates both accounts atomically and logs <code class="font-mono text-mono-sm">Transfer Out</code> &amp; <code class="font-mono text-mono-sm text-primary">Transfer In</code>.</p>
+          </div>
+          <form onsubmit="handleTransfer(event)" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Source Account</span>
+              <select id="tr-src" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                ${renderAccountOptions(selectedAccountForAction)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Destination Account</span>
+              <select id="tr-dest" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                ${renderAccountOptions(second)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Transfer Amount (₹)</span>
+              <input id="tr-amt" type="number" step="0.01" required placeholder="1500.00" class="w-full px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="self-start px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg cursor-pointer">Transfer Funds</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleTransfer(e) {
+      e.preventDefault();
+      const src = document.getElementById("tr-src").value;
+      const dest = document.getElementById("tr-dest").value;
+      const amt = parseFloat(document.getElementById("tr-amt").value);
+      const res = bank.transferFunds(src, dest, amt);
+      showToast(res.message, res.ok ? "success" : "error");
+      if (res.ok) renderView();
+    }
+
+    function viewHistory() {
+      let txs = [];
+      if (txHistoryFilterAcc === "all") {
+        txs = bank.getAllTransactions();
+      } else {
+        const idx = bank.getAccountIndex(txHistoryFilterAcc);
+        txs = idx !== -1 ? [...bank.transactions[idx]].reverse() : [];
+      }
+      return `
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-surface-container border border-outline-variant rounded-md p-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Transaction Ledger (${txs.length})</span>
+            <select onchange="txHistoryFilterAcc=this.value; renderView();" class="px-3.5 py-2 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md">
+              <option value="all" ${txHistoryFilterAcc === "all" ? "selected" : ""}>All Accounts</option>
+              ${renderAccountOptions(txHistoryFilterAcc)}
+            </select>
+          </div>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Type</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Account No</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Timestamp</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Status</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  ${txs.length === 0 ? '<tr><td colspan="5" class="px-gutter-md py-8 text-center text-on-surface-variant">No transactions found.</td></tr>' : txs.map(tx => {
+                    const isCredit = tx.type.includes("Deposit") || tx.type.includes("In") || tx.type.includes("Interest");
+                    return `
+                      <tr class="hover:bg-surface-container-low">
+                        <td class="px-gutter-md py-3 font-label text-label-lg text-on-surface">${escapeHtml(tx.type)}</td>
+                        <td class="px-gutter-md py-3 font-mono text-mono-md text-primary">${escapeHtml(tx.accountNumber)}</td>
+                        <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">${formatDate(tx.timestamp)}</td>
+                        <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">${escapeHtml(tx.status)}</span></td>
+                        <td class="px-gutter-md py-3 text-right font-mono text-mono-md tabular-nums ${isCredit ? "text-success" : "text-error"}">${isCredit ? "+" : "-"}${formatINR(tx.amount)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewInterest() {
+      const savings = bank.accounts.filter(a => a instanceof SavingsAccount);
+      return `
+        <div class="flex flex-col gap-gutter-md">
+          <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg">
+            <h2 class="font-headline text-headline-md text-on-surface">Apply Savings Interest</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Only <code class="font-mono text-mono-sm text-primary">SavingsAccount</code> instances are eligible (<code class="font-mono text-mono-sm">acc instanceof SavingsAccount</code>).</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            ${savings.length === 0 ? '<p class="text-on-surface-variant">No Savings accounts found.</p>' : savings.map(acc => {
+              const preview = acc.getBalance() * (acc.getInterestRate() / 100);
+              return `
+                <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="font-mono text-mono-sm text-primary">${escapeHtml(acc.getAccountNumber())}</span>
+                      <h3 class="font-title text-title-md text-on-surface">${escapeHtml(acc.getHolderName())}</h3>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">${acc.getInterestRate()}% APR</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block">Balance</span>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">${formatINR(acc.getBalance())}</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="font-label text-label-sm text-on-surface-variant block">Projected Yield</span>
+                      <span class="font-mono text-mono-md text-success tabular-nums">+${formatINR(preview)}</span>
+                    </div>
+                  </div>
+                  <button type="button" onclick="handleApplyInterest('${escapeHtml(acc.getAccountNumber())}')" class="w-full py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg cursor-pointer">Apply Interest</button>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleApplyInterest(accNo) {
+      const res = bank.applyInterest(accNo);
+      showToast(res.message, res.ok ? "success" : "error");
+      if (res.ok) renderView();
+    }
+
+    function viewAllAccounts() {
+      const filtered = bank.accounts.filter(a => {
+        const matchesType = accountTableFilter === "all" || a.getType().toLowerCase() === accountTableFilter;
+        const q = accountSearchQuery.toLowerCase();
+        const matchesQ = !q || a.getAccountNumber().toLowerCase().includes(q) || a.getHolderName().toLowerCase().includes(q);
+        return matchesType && matchesQ;
+      });
+      return `
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-surface-container border border-outline-variant rounded-md p-gutter-md">
+            <input type="search" value="${escapeHtml(accountSearchQuery)}" oninput="accountSearchQuery=this.value; renderView();" placeholder="Search by account number or holder..." class="sm:w-72 px-3.5 py-2 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="accountTableFilter='all'; renderView();" class="px-3 py-1.5 rounded font-label text-label-sm cursor-pointer ${accountTableFilter==='all' ? 'bg-primary text-on-primary' : 'bg-surface-container-low border border-outline-variant text-on-surface-variant'}">All</button>
+              <button type="button" onclick="accountTableFilter='savings'; renderView();" class="px-3 py-1.5 rounded font-label text-label-sm cursor-pointer ${accountTableFilter==='savings' ? 'bg-primary text-on-primary' : 'bg-surface-container-low border border-outline-variant text-on-surface-variant'}">Savings</button>
+              <button type="button" onclick="accountTableFilter='checking'; renderView();" class="px-3 py-1.5 rounded font-label text-label-sm cursor-pointer ${accountTableFilter==='checking' ? 'bg-primary text-on-primary' : 'bg-surface-container-low border border-outline-variant text-on-surface-variant'}">Checking</button>
+            </div>
+          </div>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Account No</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Holder Name</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Type</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Rate / Overdraft</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right">Balance</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  ${filtered.map(acc => `
+                    <tr class="hover:bg-surface-container-low">
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-md text-primary">${escapeHtml(acc.getAccountNumber())}</td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">${escapeHtml(acc.getHolderName())}</td>
+                      <td class="px-gutter-md py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${acc instanceof SavingsAccount ? "bg-secondary-container text-on-secondary-container" : "bg-surface-container-high text-on-surface-variant"}">${acc.getType()}</span>
+                      </td>
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                        ${acc instanceof SavingsAccount ? acc.getInterestRate() + "% interest" : formatINR(acc.getOverdraftLimit()) + " overdraft"}
+                      </td>
+                      <td class="px-gutter-md py-3.5 text-right font-mono text-mono-md text-on-surface tabular-nums">${formatINR(acc.getBalance())}</td>
+                      <td class="px-gutter-md py-3.5 text-right">
+                        <div class="inline-flex items-center gap-2">
+                          <button type="button" onclick="navigate('deposit', '${escapeHtml(acc.getAccountNumber())}')" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container-high text-on-surface font-label text-label-sm cursor-pointer">Deposit</button>
+                          <button type="button" onclick="navigate('withdraw', '${escapeHtml(acc.getAccountNumber())}')" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container-high text-on-surface font-label text-label-sm cursor-pointer">Withdraw</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewExit() {
+      const totalBal = bank.accounts.reduce((s, a) => s + a.getBalance(), 0);
+      return `
+        <div class="max-w-2xl bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg text-center items-center">
+          <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface">Session Complete</h2>
+            <p class="font-body text-body-lg text-primary mt-2">"Thank you for using the banking system! that is made by ANujjj!"</p>
+            <p class="font-body text-body-md text-on-surface-variant mt-2">
+              Currently managing ${bank.accounts.length} accounts with ${formatINR(totalBal)} in total deposits.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button type="button" onclick="navigate('dashboard')" class="px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-on-secondary-container font-label text-label-lg cursor-pointer">Return to Dashboard</button>
+            <button type="button" onclick="resetDemoData()" class="px-5 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high cursor-pointer">Reset Demo Data</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot
+    navigate("dashboard");
+  </script>
+
+
+</body></html>

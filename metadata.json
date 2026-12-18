@@ -1,0 +1,6 @@
+{
+  "name": "BANKFLOW — Banking Management System",
+  "description": "Core banking management system mirroring Java OOP Account, SavingsAccount, CheckingAccount, Transaction, and BankingSystem architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
