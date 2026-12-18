@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useMemo, useRef, useState } from 'react';
-import { Bell, Menu, Plus, Search, User } from 'lucide-react';
+import { ArrowDownToLine, Bell, LayoutDashboard, Menu, MoreHorizontal, Plus, Search, User, WalletCards } from 'lucide-react';
 import { BankingSystem } from './models/BankingSystem';
 import { ActivityNotification, NAV_ITEMS, ToastItem, ViewId } from './types/navigation';
 import { Sidebar } from './components/Sidebar';
@@ -175,7 +175,7 @@ export default function App() {
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-surface-container border border-outline-variant rounded-md overflow-hidden z-30">
+                <div className="mobile-notification-panel absolute right-0 mt-2 w-80 bg-surface-container border border-outline-variant rounded-md overflow-hidden z-30">
                   <div className="px-gutter-md py-2.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
                     <span className="font-title text-title-md text-on-surface">
                       Session Activity
@@ -234,16 +234,16 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('create')}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-secondary-container transition-colors duration-120 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-secondary-container transition-colors duration-120 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
-              <span className="font-label text-label-lg">New Account</span>
+              <span className="font-label text-label-lg hidden sm:inline">New Account</span>
             </button>
           </div>
         </header>
 
         {/* Dynamic Content */}
-        <main className="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto">
+        <main className="flex-1 min-w-0 overflow-x-hidden p-gutter-md lg:p-gutter-xl pb-24 lg:pb-gutter-xl max-w-[1360px] w-full mx-auto">
           {currentView === 'dashboard' && (
             <DashboardView bank={bank} onNavigate={navigate} />
           )}
@@ -313,6 +313,47 @@ export default function App() {
           )}
         </main>
       </div>
+
+      {/* Compact navigation for phones; the full operation menu stays in the drawer. */}
+      <nav className="mobile-bottom-nav lg:hidden" aria-label="Mobile primary navigation">
+        <button
+          type="button"
+          className={`mobile-bottom-nav__item ${currentView === 'dashboard' ? 'is-active' : ''}`}
+          onClick={() => navigate('dashboard')}
+          aria-current={currentView === 'dashboard' ? 'page' : undefined}
+        >
+          <LayoutDashboard aria-hidden="true" />
+          <span>Home</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav__item ${currentView === 'accounts' || currentView === 'balance' ? 'is-active' : ''}`}
+          onClick={() => navigate('accounts')}
+          aria-current={currentView === 'accounts' || currentView === 'balance' ? 'page' : undefined}
+        >
+          <WalletCards aria-hidden="true" />
+          <span>Accounts</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav__item ${currentView === 'deposit' ? 'is-active' : ''}`}
+          onClick={() => navigate('deposit')}
+          aria-current={currentView === 'deposit' ? 'page' : undefined}
+        >
+          <ArrowDownToLine aria-hidden="true" />
+          <span>Deposit</span>
+        </button>
+        <button
+          type="button"
+          className="mobile-bottom-nav__item"
+          onClick={() => setMobileNavOpen(true)}
+          aria-expanded={mobileNavOpen}
+          aria-label="Open all banking operations"
+        >
+          <MoreHorizontal aria-hidden="true" />
+          <span>More</span>
+        </button>
+      </nav>
 
       <ToastContainer toasts={toasts} />
       <OopAuditModal open={oopModalOpen} onClose={() => setOopModalOpen(false)} />
